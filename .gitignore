@@ -1,0 +1,3 @@
+/build/
+/.nvim/svlangserver/
+__pycache__/

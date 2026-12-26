@@ -1,0 +1,16 @@
+# KianV Angstroem
+# Copyright (c) 2026 Hirosh Dabui
+# SPDX-License-Identifier: Apache-2.0
+
+set_io clk12_i 21
+set_io rx_i 9
+set_io tx_o 8
+set_io halted_o 99
+set_io sclk_o 81
+set_io dq_io[0] 79
+set_io dq_io[1] 80
+set_io dq_io[2] 87
+set_io dq_io[3] 88
+set_io cs_n_o[0] 90
+set_io cs_n_o[1] 91
+set_io cs_n_o[2] 78

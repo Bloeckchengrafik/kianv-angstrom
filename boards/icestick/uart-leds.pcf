@@ -1,0 +1,8 @@
+# KianV Angstroem
+# Copyright (c) 2026 Hirosh Dabui
+# SPDX-License-Identifier: Apache-2.0
+
+set_io uart_led_o[0] 95
+set_io uart_led_o[1] 97
+set_io unused_led_o[0] 98
+set_io unused_led_o[1] 96

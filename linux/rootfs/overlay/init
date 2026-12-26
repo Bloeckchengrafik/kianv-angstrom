@@ -1,0 +1,30 @@
+#!/bin/sh
+# KianV Angstroem
+# Copyright (c) 2026 Hirosh Dabui
+# SPDX-License-Identifier: Apache-2.0
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t tmpfs tmpfs /tmp
+if [ -f /usr/lib/tcc/runtime.squashfs ]; then
+    /bin/busybox mount -t squashfs -o loop,ro /usr/lib/tcc/runtime.squashfs /usr/lib/tcc/runtime ||
+        echo 'Could not mount the TCC runtime'
+fi
+if [ ! -f /etc/kianv-fast-boot ]; then
+    if [ -d /data ]; then
+        if /bin/busybox mount -t jffs2 mtd:data /data; then
+            export HISTFILE=/data/.ash_history
+        else
+            echo 'Could not mount /data'
+        fi
+    fi
+    uname -a
+fi
+echo 'BusyBox ROMFS ready'
+if command -v setsid >/dev/null && [ -c /dev/hvc0 ]; then
+    while :; do
+        setsid -c /bin/sh -li </dev/hvc0 >/dev/hvc0 2>&1
+    done
+fi
+exec /bin/sh -li

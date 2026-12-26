@@ -1,0 +1,6 @@
+#!/bin/sh
+# KianV Angstroem
+# Copyright (c) 2026 Hirosh Dabui
+# SPDX-License-Identifier: Apache-2.0
+
+exec /usr/lib/tcc/tcc -static "$@"
