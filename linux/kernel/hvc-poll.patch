@@ -1,0 +1,27 @@
+KianV Angstroem
+Copyright (c) 2026 Hirosh Dabui
+SPDX-License-Identifier: GPL-2.0-only
+
+--- a/drivers/tty/hvc/hvc_console.c
++++ b/drivers/tty/hvc/hvc_console.c
+@@ -612,3 +612,3 @@
+- * msleep until we reach the max.  This may be noticeable as a brief (average
+- * one second) delay on the console before the console responds to input when
+- * there has been no input for some time.
++ * msleep until we reach the max. Keep this interval short for KianV's
++ * polled UART with a one-byte receive buffer. On the 30 Hz kernel,
++ * round the wait up to one tick without adding a second tick.
+@@ -617 +617 @@
+-#define MAX_TIMEOUT		(2000)
++#define MAX_TIMEOUT		(30)
+@@ -706,3 +706,4 @@
+-			/* Handle the SysRq Hack */
+-			/* XXX should support a sequence */
+-			if (buf[i] == '\x0f') {	/* ^O */
++			/* Preserve binary input when SysRq is disabled. */
++			if (!sysrq_mask()) {
++				sysrq_pressed = 0;
++			} else if (buf[i] == '\x0f') {	/* ^O */
+@@ -826 +827 @@
+-				j_timeout = msecs_to_jiffies(timeout) + 1;
++				j_timeout = msecs_to_jiffies(timeout);

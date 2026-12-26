@@ -1,0 +1,19 @@
+KianV Angstroem
+Copyright (c) 2026 Hirosh Dabui
+SPDX-License-Identifier: MIT
+
+diff --git a/ports/unix/unix_mphal.c b/ports/unix/unix_mphal.c
+--- a/ports/unix/unix_mphal.c
++++ b/ports/unix/unix_mphal.c
+@@ -187,6 +187,11 @@ int mp_hal_stdin_rx_chr(void) {
+ mp_uint_t mp_hal_stdout_tx_strn(const char *str, size_t len) {
+     ssize_t ret;
+     MP_HAL_RETRY_SYSCALL(ret, write(STDOUT_FILENO, str, len), {});
++    // A long repr can keep writing successfully without returning to the VM
++    // or hitting EINTR. Deliver a pending Ctrl-C between those writes.
++    if (MP_STATE_THREAD(mp_pending_exception) == MP_OBJ_FROM_PTR(&MP_STATE_VM(mp_kbd_exception))) {
++        mp_handle_pending(MP_HANDLE_PENDING_CALLBACKS_AND_EXCEPTIONS);
++    }
+     mp_uint_t written = ret < 0 ? 0 : ret;
+     int dupterm_res = mp_os_dupterm_tx_strn(str, len);
+     if (dupterm_res >= 0) {

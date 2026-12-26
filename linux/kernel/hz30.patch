@@ -1,0 +1,12 @@
+KianV Angstroem
+Copyright (c) 2026 Hirosh Dabui
+SPDX-License-Identifier: GPL-2.0-only
+
+--- a/kernel/Kconfig.hz
++++ b/kernel/Kconfig.hz
+@@ -19,0 +20,3 @@
++	config HZ_30
++		bool "30 HZ"
++
+@@ -52,0 +56 @@
++	default 30 if HZ_30

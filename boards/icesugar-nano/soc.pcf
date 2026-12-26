@@ -1,0 +1,16 @@
+set_io clk_i D1
+set_io halted_o B6
+set_io tx_o B3
+set_io sclk_o B1
+set_io cs_n_o[0] C2
+set_io cs_n_o[1] A1
+set_io cs_n_o[2] B4
+set_io dq_io[0] B5
+set_io dq_io[1] E1
+set_io dq_io[2] C6
+set_io dq_io[3] E3
+set_io -pullup yes rx_i A3
+set_io config_cs_n_o D5
+set_io config_sclk_o E5
+set_io config_mosi_o E4
+set_io config_miso_i F5

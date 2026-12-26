@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KianV Ångström · Linux demo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #101419;
+      color: #f1f5f9;
+    }
+    body {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 4rem);
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.75rem);
+      line-height: 1.1;
+      margin: 0;
+    }
+    p { line-height: 1.6; }
+    header p { color: #c1ccd8; }
+    iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: .75rem;
+      background: #000;
+    }
+    a { color: #8ce2ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>KianV Ångström</h1>
+      <p>Linux with Sv32 on a 1,280-logic-cell FPGA</p>
+    </header>
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/VPFyeO7gJL4?autoplay=1&amp;mute=1&amp;playsinline=1"
+      title="KianV Ångström Linux demo"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+    <p><a href="https://youtu.be/VPFyeO7gJL4">Watch on YouTube</a></p>
+  </main>
+  <footer><small>© Hirosh Dabui</small></footer>
+</body>
+</html>

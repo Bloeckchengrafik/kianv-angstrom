@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750"
+     viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">KianV Ångström SoC</title>
+  <desc id="description">An RV32I multicycle core with Sv32 TLBs and machine-mode
+    firmware connects to a unified cache, UART and timer. A shared QSPI
+    controller connects the cache to two PSRAM banks and NOR on the PMOD.
+    The UART register block also exposes GPIO for the separate onboard NOR.</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5"
+            orient="auto-start-reverse"><path d="M0 0 6 3.5 0 7Z" fill="#46617a"/></marker>
+    <marker id="irq" markerWidth="7" markerHeight="7" refX="6" refY="3.5"
+            orient="auto"><path d="M0 0 6 3.5 0 7Z" fill="#975310"/></marker>
+  </defs>
+
+  <style>
+    text { font-family: DejaVu Sans, sans-serif; fill: #1e3448 }
+    .title { font-size: 39px; font-weight: 700 }
+    .section { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; fill: #47647c }
+    .head { font-size: 20px; font-weight: 700 }
+    .detail { font-size: 15px; fill: #415b70 }
+    .mono { font-family: DejaVu Sans Mono, monospace; font-size: 14px; fill: #415b70 }
+    .signal { font-size: 13px; font-weight: 600; fill: #415b70 }
+    .credit { font-size: 13px; fill: #415b70 }
+    .wire, .irq, .clock { fill: none; stroke-width: 1.8; stroke-linejoin: round }
+    .wire { stroke: #46617a }
+    .irq { stroke: #975310; stroke-dasharray: 6 5 }
+    .clock { stroke: #637d59 }
+    .cpu, .memory { fill: #e9f4fc; stroke: #85a8c3 }
+    .peripheral { fill: #fff7e9; stroke: #c9a477 }
+    .software { fill: #f1eef8; stroke: #a197b4 }
+    .external { fill: #edf4e9; stroke: #a3b79a }
+  </style>
+
+  <rect width="1200" height="750" fill="#fff"/>
+  <rect x="34" y="106" width="1132" height="500" rx="12" fill="#f7fafc" stroke="#879eaf"/>
+
+  <text class="title" x="48" y="53">KianV Ångström</text>
+  <text class="detail" x="50" y="80">iCE40 · iCEstick 60 MHz · iCESugar-nano 36 MHz</text>
+  <text class="section" x="56" y="130">FPGA LOGICAL VIEW</text>
+
+  <g class="wire">
+    <path d="M401 270V354" marker-end="url(#arrow)"/>
+    <path d="M760 252H812" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M245 397V427" marker-end="url(#arrow)"/>
+    <path d="M620 397V427" marker-end="url(#arrow)"/>
+    <path d="M960 397V427" marker-end="url(#arrow)"/>
+    <path d="M245 502V527" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M245 582V628H150V644" marker-end="url(#arrow)"/>
+    <path d="M245 628H345V644" marker-end="url(#arrow)"/>
+    <path d="M552 502V644" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M704 502V565H940V644" marker-end="url(#arrow)"/>
+  </g>
+  <path class="clock" d="M814 170H760"/>
+  <path class="irq" d="M1055 427V410H1144V328H703V270" marker-end="url(#irq)"/>
+
+  <rect class="cpu" x="60" y="146" width="700" height="124" rx="8"/>
+  <text class="head" x="76" y="175">Multicycle RV32I hart</text>
+  <text class="detail" x="77" y="198">Datapath: 1 / 2 / 4 / 8 / 16 / 32 bits · both boards use 8 bits</text>
+  <text class="detail" x="77" y="227">Fetch · decode · control</text>
+  <text class="detail" x="77" y="248">Shared ALU · iterative shifts</text>
+  <text class="detail" x="305" y="227">Synchronous register file</text>
+  <text class="detail" x="305" y="248">S/U and machine banks</text>
+  <text class="detail" x="531" y="227">Sv32 ITLB + DTLB</text>
+  <text class="detail" x="531" y="248">128 entries each</text>
+
+  <rect class="external" x="814" y="144" width="315" height="58" rx="8"/>
+  <text class="head" x="828" y="170">Board clock and reset</text>
+  <text class="detail" x="828" y="190">iCEstick PLL · Nano iCELink MCO</text>
+
+  <rect class="software" x="814" y="220" width="315" height="88" rx="8"/>
+  <text class="head" x="828" y="246">Machine-mode firmware</text>
+  <text class="detail" x="828" y="269">Sv32 page walks · TLB refill · SBI</text>
+  <text class="detail" x="828" y="290">RV32M and RV32A emulation</text>
+
+  <text class="signal" x="414" y="315">32-bit physical bus</text>
+  <text class="signal" x="1008" y="320">Timer IRQ</text>
+  <rect class="cpu" x="60" y="354" width="1069" height="43" rx="8"/>
+  <text class="head" x="76" y="382">Address decode</text>
+
+  <rect class="memory" x="60" y="427" width="375" height="75" rx="8"/>
+  <text class="head" x="76" y="454">Unified cache · 4 KiB</text>
+  <text class="detail" x="76" y="477">Direct-mapped · 32 B lines · write-through</text>
+
+  <rect class="peripheral" x="480" y="427" width="303" height="75" rx="8"/>
+  <text class="head" x="496" y="454">Console UART</text>
+  <text class="mono" x="496" y="477">0x10000000 · polling via SBI</text>
+
+  <rect class="peripheral" x="830" y="427" width="299" height="75" rx="8"/>
+  <text class="head" x="846" y="454">Machine timer</text>
+  <text class="mono" x="846" y="477">mtime 0x0200bff8 · clk/64</text>
+
+  <rect class="memory" x="60" y="527" width="375" height="55" rx="8"/>
+  <text class="head" x="76" y="552">Shared QSPI controller</text>
+  <text class="detail" x="76" y="573">4-bit DQ · 3 chip selects · direct cache fills</text>
+
+  <text class="signal" x="571" y="575">115200 8N1</text>
+  <text class="signal" x="756" y="557">SPI via firmware</text>
+  <text class="section" x="60" y="623">QSPI PMOD</text>
+  <circle cx="245" cy="628" r="3" fill="#46617a"/>
+
+  <rect class="external" x="60" y="644" width="180" height="63" rx="8"/>
+  <text class="head" x="74" y="670">Dual PSRAM</text>
+  <text class="mono" x="74" y="693">0x80000000 · 16 MiB</text>
+
+  <rect class="external" x="255" y="644" width="180" height="63" rx="8"/>
+  <text class="head" x="269" y="670">PMOD NOR</text>
+  <text class="mono" x="269" y="693">0x20000000 · XIP</text>
+
+  <rect class="external" x="480" y="644" width="244" height="63" rx="8"/>
+  <text class="head" x="496" y="670">USB serial</text>
+  <text class="detail" x="496" y="693">Host console</text>
+
+  <rect class="external" x="830" y="644" width="299" height="63" rx="8"/>
+  <text class="head" x="846" y="670">Configuration NOR</text>
+  <text class="detail" x="846" y="693">FPGA bitstream · JFFS2 /data</text>
+
+  <text class="credit" x="1129" y="731" text-anchor="end">© Hirosh Dabui</text>
+</svg>
