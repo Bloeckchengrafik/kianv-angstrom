@@ -44,7 +44,7 @@
       hostTools = with pkgs; [
         gnumake gcc binutils bash gawk gnugrep gnused diffutils findutils file which
         gnutar gzip bzip2 xz unzip cpio curl wget rsync patch perl (python3.withPackages (ps: [ ps.pyserial ]))
-        bison flex bc pkg-config ncurses util-linux
+        bison flex bc pkg-config ncurses util-linux verilator
         yosys nextpnr icestorm icesprog dtc genromfs squashfsTools lld tio
         cross cross.bintools
       ];

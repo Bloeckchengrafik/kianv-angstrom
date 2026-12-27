@@ -12,7 +12,7 @@ MICROPYTHON ?= 0
 VERIFY ?= 0
 
 BOARD ?= icestick
-ifeq ($(filter $(BOARD),icestick icesugar-nano),)
+ifeq ($(filter $(BOARD),icestick icesugar-nano sim),)
 $(error Unsupported BOARD '$(BOARD)'. Use icestick or icesugar-nano)
 endif
 BOARD_DIR := boards/$(BOARD)
@@ -55,12 +55,16 @@ endif
 PMOD_IMAGE := $(BOARD_OUT)/$(patsubst build/%,%,$(if $(filter build,$(IMAGE_DIR)),build/pmod-nor.bin,$(IMAGE_DIR)/pmod-nor.bin))
 KERNEL_IMAGE := $(if $(filter 1,$(TCC)),build/tcc/Image,build/Image)
 
-.PHONY: all icestick icesugar-nano flash console clean legal-info
+.PHONY: all icestick sim icesugar-nano flash console clean legal-info
 all: $(BOARD_BITSTREAM) $(BOARD_BRIDGE) $(PMOD_IMAGE)
 
 icestick icesugar-nano:
 	mkdir -p build
 	flock build/.board-build.lock $(MAKE) BOARD=$@ all
+
+sim:
+	mkdir -p build
+	flock build/.board-build.lock $(MAKE) BOARD=$@ simulate
 
 flash: all
 	$(BOARD_FLASH) $(UART_OPTION) $(if $(filter 1,$(VERIFY)),--verify) $(BOARD_BITSTREAM) $(PMOD_IMAGE)
@@ -176,6 +180,11 @@ $(PMOD_IMAGE): $(BOARD_OUT)/kianv_angstrom_bios.bin $(BOARD_DTB) $(KERNEL_IMAGE)
                $(IMAGE_DIR)/rootfs.romfs $(BOARD_OUT)/boot.bin scripts/pack_flash.py
 	mkdir -p $(@D)
 	python3 scripts/pack_flash.py $@ $(filter %.bin %.dtb %/Image %.romfs,$^)
+
+ifneq ($(filter $(BOARD),sim),)
+simulate: $(SIM_EXE) $(PMOD_IMAGE)
+	$(SIM_EXE) +nor_mem=$(shell pwd)/$(PMOD_IMAGE)
+endif
 
 ifeq ($(TCC),1)
 legal-info: $(TCC_SRC)

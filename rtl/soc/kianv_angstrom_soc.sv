@@ -25,7 +25,7 @@ module kianv_angstrom_soc #(
     output logic config_cs_n_o,
     output logic config_sclk_o,
     output logic config_mosi_o,
-    memory_if.master mem
+    memory_if.host mem
 );
 
   localparam logic [31:0] BOOT_PC = NOR_BASE + 32'h0072_0000;
