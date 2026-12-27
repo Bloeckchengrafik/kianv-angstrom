@@ -9,7 +9,7 @@ CPU := rtl/mmu/sv32_tlb.sv $(CPU_COMMON) rtl/cpu/kianv_angstrom_cpu.sv rtl/cpu/c
        rtl/cpu/load_alignment.sv rtl/cpu/store_alignment.sv rtl/cpu/load_store_unit.sv rtl/cpu/machine_mode_mmio.sv
 SOC := $(CPU) \
        rtl/peripherals/console_uart.sv rtl/peripherals/machine_timer.sv \
-       rtl/memory/unified_cache.sv rtl/memory/qspi_memory_controller.sv \
+       rtl/memory/memory_if.sv rtl/memory/unified_cache.sv rtl/memory/qspi_memory_controller.sv \
        rtl/soc/soc_address_map.sv rtl/soc/kianv_angstrom_soc.sv
 QSPI_CLOCK := boards/common/qspi_clock.sv
 QSPI_PADS := $(QSPI_CLOCK) boards/common/qspi_pads.sv

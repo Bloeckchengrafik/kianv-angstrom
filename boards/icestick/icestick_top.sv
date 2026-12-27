@@ -4,6 +4,7 @@
 
 `include "board_profile.svh"
 
+`default_nettype none
 module icestick_top #(
     parameter integer CLK_HZ = `KIANV_BOARD_CLK_HZ,
     parameter integer DATAPATH_WIDTH = `KIANV_BOARD_DATAPATH_WIDTH
@@ -51,6 +52,7 @@ module icestick_top #(
   logic unused_cs_n;
   logic sclk_en, mtime_tap;
   logic [3:0] select_n, dq_in, dq_out, dq_oe;
+  memory_if mem();
   kianv_angstrom_soc #(
       .CLK_HZ(CLK_HZ),
       .DATAPATH_WIDTH(DATAPATH_WIDTH),
@@ -67,16 +69,12 @@ module icestick_top #(
       .tx_o(tx_o),
       .halted_o(halted_o),
       .reboot_req_o(reboot_req),
-      .sclk_en_o(sclk_en),
       .mtime_tap_o(mtime_tap),
-      .cs_n_o(select_n),
-      .dq_i(dq_in),
-      .dq_o(dq_out),
-      .dq_oe_o(dq_oe),
       .config_miso_i(config_miso_i),
       .config_cs_n_o(config_cs_n_o),
       .config_sclk_o(config_sclk_o),
-      .config_mosi_o(config_mosi_o)
+      .config_mosi_o(config_mosi_o),
+      .mem(mem)
   );
 
   uart_activity_leds uart_leds (
@@ -89,6 +87,33 @@ module icestick_top #(
   );
 
   assign unused_led_o = '0;
+
+  qspi_memory_controller #(
+      .RAM_QPI(1),
+      .NOR_QPI(1),
+      .REGISTER_DQ(1),
+      .POWERUP_CYCLES(0)
+  ) memory_controller (
+      .clk_i(clk),
+      .reset_n_i(mem.reset_n),
+      .valid_i(mem.valid),
+      .addr_i(mem.addr),
+      .wdata_i(mem.wdata),
+      .wstrb_i(mem.wstrb),
+      .burst_words_minus_one_i(mem.burst_words_minus_one),
+      .ready_o(mem.ready),
+      .rdata_o(),
+      .nibble_valid_o(mem.nibble_valid),
+      .nibble_index_o(mem.nibble_index),
+
+      .sclk_en_o(sclk_en),
+      .cs_n_o(select_n),
+      .dq_i(dq_in),
+      .dq_o(dq_out),
+      .dq_oe_o(dq_oe)
+  );
+
+  assign mem.nibble_data = dq_in;
 
   qspi_pads pins (
       .clk_i(clk),
@@ -103,3 +128,4 @@ module icestick_top #(
       .dq_io(dq_io)
   );
 endmodule
+`default_nettype wire

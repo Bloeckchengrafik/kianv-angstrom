@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Hirosh Dabui
 // SPDX-License-Identifier: Apache-2.0
 
+`default_nettype none
 module kianv_angstrom_soc #(
     parameter integer CLK_HZ = 60_000_000,
     parameter integer DATAPATH_WIDTH = 8,
@@ -18,17 +19,13 @@ module kianv_angstrom_soc #(
     input logic rx_i,
     output logic tx_o,
     output logic halted_o,
-    output logic sclk_en_o,
     output logic mtime_tap_o,
     output logic reboot_req_o,
-    output logic [3:0] cs_n_o,
     input logic config_miso_i,
     output logic config_cs_n_o,
     output logic config_sclk_o,
     output logic config_mosi_o,
-    input logic [3:0] dq_i,
-    output logic [3:0] dq_o,
-    output logic [3:0] dq_oe_o
+    memory_if.master mem
 );
 
   localparam logic [31:0] BOOT_PC = NOR_BASE + 32'h0072_0000;
@@ -132,12 +129,6 @@ module kianv_angstrom_soc #(
     if (uart_select) rdata = uart_rdata;
   end
 
-  logic mem_valid, mem_ready;
-  logic [24:0] mem_addr;
-  logic [2:0] burst_words_minus_one;
-  logic nibble_valid;
-  logic [2:0] nibble_index;
-
   unified_cache l1 (
       .clk_i(clk_i),
       .reset_n_i(reset_n_i),
@@ -146,36 +137,17 @@ module kianv_angstrom_soc #(
       .wstrb_i(wstrb),
       .ready_o(cache_ready),
       .rdata_o(cache_rdata),
-      .mem_valid_o(mem_valid),
-      .mem_ready_i(mem_ready),
-      .mem_addr_o(mem_addr),
-      .burst_words_minus_one_o(burst_words_minus_one),
-      .nibble_valid_i(nibble_valid),
-      .nibble_index_i(nibble_index),
-      .dq_i(dq_i)
+      .mem_valid_o(mem.valid),
+      .mem_ready_i(mem.ready),
+      .mem_addr_o(mem.addr),
+      .burst_words_minus_one_o(mem.burst_words_minus_one),
+      .nibble_valid_i(mem.nibble_valid),
+      .nibble_index_i(mem.nibble_index),
+      .dq_i(mem.nibble_data)
   );
 
-  qspi_memory_controller #(
-      .RAM_QPI(1),
-      .NOR_QPI(1),
-      .REGISTER_DQ(1),
-      .POWERUP_CYCLES(0)
-  ) memory_controller (
-      .clk_i(clk_i),
-      .reset_n_i(reset_n_i && startup_delay_done),
-      .valid_i(mem_valid),
-      .addr_i(mem_addr),
-      .wdata_i(wdata),
-      .wstrb_i(wstrb),
-      .burst_words_minus_one_i(burst_words_minus_one),
-      .ready_o(mem_ready),
-      .rdata_o(),
-      .nibble_valid_o(nibble_valid),
-      .nibble_index_o(nibble_index),
-      .sclk_en_o(sclk_en_o),
-      .cs_n_o(cs_n_o),
-      .dq_i(dq_i),
-      .dq_o(dq_o),
-      .dq_oe_o(dq_oe_o)
-  );
+  assign mem.wdata   = wdata;
+  assign mem.wstrb   = wstrb;
+  assign mem.reset_n = reset_n_i && startup_delay_done;
 endmodule
+`default_nettype wire

@@ -13,7 +13,7 @@ BOARD_PNR := --hx1k --package tq144
 BOARD_MIN_CE := 4
 BOARD_ABC_GATES := simple
 BOARD_FLASH := python3 programmer/host.py
-PNR_SEED ?= 274
+PNR_SEED ?= 330
 
 $(BOARD_PCF): $(BOARD_DIR)/tt.pcf $(BOARD_DIR)/config-nor.pcf $(BOARD_DIR)/uart-leds.pcf
 	mkdir -p $(@D)
