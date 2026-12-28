@@ -7,7 +7,7 @@
 #include "profile.h"
 
 / {
-	model = "KianV iCEstick with Tiny Tapeout QSPI PMOD";
+	model = "KianV Verilator";
 	compatible = "kianv,hx1k";
 	#address-cells = <1>;
 	#size-cells = <1>;
